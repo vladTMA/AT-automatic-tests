@@ -1,11 +1,16 @@
 # main.py
+import unicodedata
 
-def reminder(a, b):
-    if b == 0:
-        raise ValueError("На ноль делить нельзя")
+# Определяем гласные
+vowels = ['а', 'е', 'ё', 'и', 'о', 'у', 'ы', 'э', 'ю', 'я']
 
-    r = a % b
+# Считаем гласные
+def count_vowels(s: str) -> int:
+    s = unicodedata.normalize("NFC", s.lower())
+    return sum(1 for ch in s if ch in vowels)
 
-    return r
+print([ord(ch) for ch in vowels])
 
+if __name__ == "__main__":
+    s = input("Enter a string: ")
 
